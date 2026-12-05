@@ -75,10 +75,10 @@ match = re.search(
 print(" ".join(line.strip() for line in match.group(1).splitlines())[:240].lower() if match else "")
 PY
 )
-if [[ "$DESCRIPTION_PREFIX" == *"automatically activates"* ]] && [[ "$DESCRIPTION_PREFIX" == *"software"* ]]; then
-  pass "Implicit-routing intent is front-loaded before description truncation"
+if [[ "$DESCRIPTION_PREFIX" == use\ when* ]] && [[ "$DESCRIPTION_PREFIX" == *"devgod"* ]]; then
+  pass "Skill description uses an explicit Use-when trigger (no silent auto-activate copy)"
 else
-  fail "Skill description must front-load automatic software/product routing intent"
+  fail "Skill description must start with a explicit Use when… trigger naming devgod"
 fi
 
 # ─── References resolve from SKILL.md ───────────────────────────────────────
@@ -214,12 +214,15 @@ GRANDFATHER = {
     "self-improve": 950,   # skill-authoring + refactoring + workflows
 }
 
-text = Path("SKILL.md").read_text(encoding="utf-8")
-match = re.search(r"^## Verbs\n(.*?)^## ", text, re.M | re.S)
+skill_lines = len(Path("SKILL.md").read_text(encoding="utf-8").splitlines())
+verb_doc = Path("docs/verbs.md")
+verb_text = verb_doc.read_text(encoding="utf-8") if verb_doc.is_file() else ""
+match = re.search(r"^## Verbs \(agent catalog\)\n(.*?)^## ", verb_text, re.M | re.S)
 if match is None:
-    print("    SKILL.md verb table not found")
+    match = re.search(r"^## Verbs\n(.*?)^## ", Path("SKILL.md").read_text(encoding="utf-8"), re.M | re.S)
+if match is None:
+    print("    verb catalog table not found in docs/verbs.md or SKILL.md")
     sys.exit(1)
-skill_lines = len(text.splitlines())
 refs = {p.stem for p in Path("references").glob("*.md")}
 sizes = {p.stem: len(p.read_text(encoding="utf-8").splitlines()) for p in Path("references").glob("*.md")}
 failures = 0

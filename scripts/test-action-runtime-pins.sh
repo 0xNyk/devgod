@@ -17,9 +17,9 @@ check_action() {
   fi
 }
 
-check_action actions/checkout 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0'
-check_action actions/setup-python 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0'
-check_action actions/setup-node 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0'
+check_action actions/checkout 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
+check_action actions/setup-python 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0'
+check_action actions/setup-node 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0'
 
 if grep -R -n --include='*.yml' --include='*.yaml' -E 'node-version:[[:space:]]*20([[:space:]]|$)' .github/workflows templates/github; then
   echo "Node 20 app runtime remains in an executable workflow/template" >&2

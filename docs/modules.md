@@ -2,7 +2,7 @@
 
 All reference modules grouped by domain. Agents load via [MANIFEST.md](../references/MANIFEST.md).
 
-**Skill version:** 1.90.0
+**Skill version:** 1.91.0
 
 **Routers** (start here for a domain):
 

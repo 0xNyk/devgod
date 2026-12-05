@@ -5,7 +5,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VALIDATOR="$ROOT/scripts/validate-skill-admission.py"
 SAMPLE="$ROOT/templates/agentic/skill-admission.sample.json"
 TMP="$(mktemp -d)"
-REPO_TMP="$(mktemp -d "$ROOT/.devgod/skill-admission-test.XXXXXX")"
+mkdir -p "$ROOT/tmp"
+REPO_TMP="$(mktemp -d "$ROOT/tmp/skill-admission.XXXXXX")"
 trap 'rm -rf "$TMP" "$REPO_TMP"' EXIT
 cd "$ROOT"
 
@@ -76,6 +77,7 @@ PY
 python3 "$VALIDATOR" "$TMP/valid-reject.json" >/dev/null
 
 cp -R templates/fixtures/skill-candidate "$REPO_TMP/candidate"
+cp "$REPO_TMP/candidate/SKILL.template.md" "$REPO_TMP/candidate/SKILL.md"
 ln -s /tmp "$REPO_TMP/candidate/escape"
 python3 - "$BASE" "$TMP/symlink.json" "$REPO_TMP" <<'PY'
 import json

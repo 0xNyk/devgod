@@ -1,6 +1,32 @@
 # Changelog
 
-## Unreleased - public-prep
+## 1.91.0 - 2026-12-05
+
+Thin the `SKILL.md` router (progressive disclosure into `docs/verbs.md`), refresh
+stack compatibility pins (Vercel Node 26 default, Node 20 deploy block, Next.js
+`partialPrefetching`), adopt orchestration contract schema v2 with host-aware model
+selection, and ship the public-prep release items below.
+
+### Added
+
+- `references/agent-model-selection.md` and `scripts/orchestration_models.py` for
+  schema v2 orchestration contracts and runs (model identity + concurrency limits).
+- Full verb and routing catalog in `docs/verbs.md`; `validate-repo.sh` enforces
+  per-verb load budgets against that file instead of bloating `SKILL.md`.
+- `templates/fixtures/skill-candidate/SKILL.template.md` so installs do not
+  expose a second discoverable `fixture-reader` skill.
+
+### Changed
+
+- `SKILL.md` frontmatter: explicit "Use when…" trigger; no auto-activate for all
+  software work. Body is a router under 500 lines / ~800 words.
+- `COMPAT.md`, `references/cloud-vercel.md`, and sibling `cloud-*.md` as-of
+  2026-12-05 with cited Vercel and Next.js docs.
+- Orchestration samples and validators require `schema_version: 2` (recompile v1
+  contracts before new runs).
+- PyYAML 6.0.4; GitHub Actions `checkout` v7.0.1, `setup-python` / `setup-node` v7.1.0.
+
+### Public prep (included in 1.91.0)
 
 Prepare the repository for public release: remove private context, add the
 missing community files, and make the leak gate run against the repo itself.

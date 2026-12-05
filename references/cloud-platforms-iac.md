@@ -1,6 +1,6 @@
 # Cloud platforms and IaC: Cloudflare, Fly, Railway, Render, Netlify, Terraform/OpenTofu
 
-**Last verified**: 2026-08-29 · **Review cadence**: 3 months
+**Last verified**: 2026-12-05 · **Review cadence**: 3 months
 
 **Related**: `deploy-ops.md` (release tiers, migrations, rollback), `infra-security.md` (token policy,
 node/container hardening), `cloud-aws.md`, `cloud-gcp.md`, `cloud-vercel.md`, `python.md`, `observability.md`.

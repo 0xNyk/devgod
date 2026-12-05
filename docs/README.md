@@ -4,7 +4,7 @@ Human-readable guides for installing, using, and extending devgod.
 
 **Agents** should load `SKILL.md` and `references/` - not this folder - unless a task explicitly involves documentation.
 
-**Current skill version:** 1.90.0
+**Current skill version:** 1.91.0
 
 ## Guides
 

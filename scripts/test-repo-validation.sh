@@ -45,9 +45,9 @@ rm -f "$TMP/implicit-policy/agents/openai.yaml.bak"
 expect_fail "disabled implicit invocation" "$TMP/implicit-policy"
 
 copy_repo "$TMP/trigger-prefix"
-sed -i.bak 's/automatically activates/handles/' "$TMP/trigger-prefix/SKILL.md"
+sed -i.bak 's/Use when/Invoke for/' "$TMP/trigger-prefix/SKILL.md"
 rm -f "$TMP/trigger-prefix/SKILL.md.bak"
-expect_fail "implicit trigger moved out of front-loaded metadata" "$TMP/trigger-prefix"
+expect_fail "Use-when trigger moved out of front-loaded metadata" "$TMP/trigger-prefix"
 
 copy_repo "$TMP/oversize"
 for _ in $(seq 1 120); do printf 'Filler rule line for the oversize fixture.\n'; done \
@@ -56,8 +56,8 @@ expect_fail "reference module over the 300-line budget" "$TMP/oversize"
 
 copy_repo "$TMP/verb-budget"
 sed -i.bak 's/| decision-engineering + domain modules |/| deep-research + python + frontend + backend-api + backend-auth |/' \
-  "$TMP/verb-budget/SKILL.md"
-rm -f "$TMP/verb-budget/SKILL.md.bak"
+  "$TMP/verb-budget/docs/verbs.md"
+rm -f "$TMP/verb-budget/docs/verbs.md.bak"
 expect_fail "verb load budget blowout" "$TMP/verb-budget"
 
 copy_repo "$TMP/orphan-ref"

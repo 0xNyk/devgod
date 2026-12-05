@@ -1,13 +1,13 @@
 # Compatibility / stack pins
 
-**As-of:** 2026-08-23 · Skill **1.90.0**
+**As-of:** 2026-12-05 · Skill **1.91.0**
 **Rule:** Prefer these defaults in greenfield. Support one major back when easy; document breaks in CHANGELOG.
 
 | Layer | Default (tested intent) | Notes |
 |---|---|---|
 | TypeScript | 5.x strict | App + skill examples |
-| Next.js | **16.x App Router (LTS)** | Greenfield: Cache Components (`cacheComponents: true`), Turbopack, request boundary `proxy.ts`. Detect and keep Next 15 `middleware.ts` until a deliberate migration. |
-| React | 19.2.x | RSC default |
+| Next.js | **16.x App Router (LTS)** | Greenfield: `cacheComponents: true` and **`partialPrefetching: true`** ([config](https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching), [cacheComponents](https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents)); Turbopack; request boundary `proxy.ts`. Detect and keep Next 15 `middleware.ts` until a deliberate migration. |
+| React | **19.2.x** (pin to `package.json`) | Match the app lockfile; Next.js 16.4+ may bundle newer React—verify before upgrading ([16.4 release](https://nextjs.org/blog/next-16-4)). RSC default. |
 | Tailwind | v4 | CSS-first `@theme`. With Turbopack, set explicit `@source` globs if HMR misses classes. |
 | Supabase JS | v2 + `@supabase/ssr` | Cookie SSR; `getUser()` on mutations. Official Next 16 template uses `lib/supabase/proxy.ts`. |
 | Zod | v3 or v4 | API boundaries either; don't mix major in one package tree without reason |
@@ -15,6 +15,7 @@
 | Python | 3.12-3.13 | `uv` + lockfile; see python.md |
 | Playwright | @playwright/test latest stable | templates/playwright |
 | OTel | @vercel/otel | templates/lib/instrumentation.ts |
+| Vercel Node (Functions/Build) | **26.x** default | New projects default to Node 26 ([supported versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)). **Node 20.x cannot be selected for new deployments** after 2026-10-01 ([deprecation](https://vercel.com/changelog/node-js-20-is-being-deprecated)). Pin `engines.node` to `26.x` or `24.x`. |
 | MCP | Spec **2026-07-28** | Stateless HTTP default; Tasks are an optional extension, not core. See `mcp-security.md`. |
 | Agent Skills | [agentskills.io](https://agentskills.io/specification) | `name` + `description` required; optional `license` / `compatibility` / `metadata`. SKILL.md body under 500 lines. |
 
@@ -44,6 +45,7 @@ for paths and the distinction between format tests and host execution.
 - Client-only Supabase with service role
 - Python `on_event` lifespan style
 - Greenfield `middleware.ts` on Next 16+ (migrate with `npx middleware-to-proxy .`)
+- Vercel Functions on **Node.js 20.x** for new deployments (upgrade to 24.x or 26.x)
 
 ## Security pins (2026)
 

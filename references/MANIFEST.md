@@ -3,7 +3,7 @@
 **Load on demand** - read only modules needed for the current task.
 Do not bulk-load this file or all references at session start.
 
-**Canonical full catalog** (SKILL.md keeps a short high-frequency map only).
+**Canonical full catalog** (`SKILL.md` router + [docs/verbs.md](../docs/verbs.md) for verbs and high-frequency routing).
 
 **Human documentation**: [docs/README.md](../docs/README.md) (install, verbs, CI setup - not for agent bulk-load)
 
@@ -19,10 +19,8 @@ Do not bulk-load this file or all references at session start.
 | `mcp-security.md` | MCP server identity, OAuth, capabilities, schemas, roots, sampling, elicitation, and calls |
 | `skill-supply-chain.md` | Third-party skill admission, dependency steering, and executable provenance |
 | `malware-detection.md` | Obfuscated-dropper taxonomy, regex/AST/sandbox method-tiering, FP doctrine, and where droppers hide (malware / dropper / obfuscated payload / supply-chain implant) |
-| `../research/agent-skill-ecosystem-2026-07.md` | Trust-ranked external skill catalogs, specialist packs, and integration decisions |
-| `../research/commercial-product-surfaces-2026-07.md` | Commercial surfaces, product operations, RevOps, and strategy-skill ownership boundary |
-| `../research/academic-research-skills-review-2026-07.md` | Pinned academic-research skill comparison and selectively adopted integrity patterns |
 | `agent-memory.md` | Durable memory admission, retrieval, isolation, lifecycle, and incident invalidation |
+| `agent-model-selection.md` | Host-aware model and role selection before multi-agent delegation (schema v2 contracts) |
 | `agent-incident-response.md` | Contain, eradicate, and recover a compromised agent system |
 | `browser-agent-security.md` | Agent-controlled browsing, authenticated sessions, downloads, page-derived URL policy |
 | `multi-agent-orchestration.md` | Bounded multi-agent graphs, delegation contracts, lanes, joins, and synthesis |
@@ -253,6 +251,7 @@ Agents: prefer this manifest over bulk-loading `docs/`.
 | `scripts/test-skill-admission.sh` | Skill admission forgery, shadow behavior, self-review, and symlink fixtures |
 | `scripts/validate-agent-incident.py` | Agent incident evidence, containment, recovery, and closure validator |
 | `scripts/test-agent-incident.sh` | Incident forgery, ordering, persistence, recovery, and false-closure fixtures |
+| `scripts/orchestration_models.py` | Host/model selection helpers for orchestration schema v2 |
 | `scripts/validate-orchestration-contract.py` | Multi-agent graph, authority, lane, budget, join, trace, and review validator |
 | `scripts/test-orchestration-contract.sh` | Cycle, escalation, collision, overspend, trace, and self-review fixtures |
 | `scripts/validate-orchestration-run.py` | Bound contract, worker, span, authority, budget, join, provenance, and review validator |
