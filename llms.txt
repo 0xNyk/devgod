@@ -5,7 +5,8 @@
 ## Start here
 
 - [README](README.md): positioning, install, verbs, trust, telemetry
-- [SKILL.md](SKILL.md): the router the agent reads first; hard gates and module triggers
+- [SKILL.md](SKILL.md): thin router the agent reads first (hard gates, plan/PVE summary)
+- [docs/verbs.md](docs/verbs.md): full verb catalog and high-frequency module routing
 - [docs/getting-started.md](docs/getting-started.md): first session walkthrough
 
 ## Reference

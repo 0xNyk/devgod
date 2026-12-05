@@ -5,7 +5,7 @@ description: >-
   stacks: plan, audit, build, fix, refactor, design, test, secure, research, ship, or
   improve TypeScript/Next.js, Python services, Rust hot paths, Supabase, billing,
   browser QA, deploy, analytics, or agent orchestration. Load this router first, then
-  `references/project-detect.md` and 2–4 leaf modules from `references/MANIFEST.md`.
+  `references/project-detect.md` and 2-4 leaf modules from `references/MANIFEST.md`.
   Not for generic CEO strategy, mobile-only apps, or notebook data science unless
   explicitly scoped. Pair with unmachined (prose/UI), vercel react-best-practices
   (React perf), or gstack cso/qa/ship when they fit better.
@@ -39,22 +39,22 @@ apply `references/output-quality.md` and disclose the missing scan.
 
 ## Operating principles (binding)
 
-1. **Project truth first** — `references/project-detect.md`
-2. **Right layer, right language** — TS at the boundary; Python for services/workers/AI; Rust for hot paths only
-3. **Design system + named aesthetic before pixels** — `design-system.md`, `design-taste.md`
-4. **Accessibility at source** — WCAG 2.2 AA; `references/design-accessibility.md`
-5. **Server-first UI** — RSC default; greenfield Next.js: Tailwind v4 + shadcn/ui (`stack-rules.md`)
-6. **Data flow is architecture** — `references/api-data-flows.md`
-7. **Security by default** — RLS, `getUser()` on mutations, Zod at boundaries
-8. **Minimal diff** — `references/coding-principles.md`
-9. **Structure before sprawl** — `references/refactoring.md`
-10. **Ship with gates** — `references/enforcement.md`, `scripts/devgod-scan.sh`
-11. **Activation before acquisition** — `references/growth-funnels.md`; campaigns → `campaign-funnel-integration.md`
-12. **No slop in durable human output** — `references/output-quality.md` + unmachined when active
-13. **Compose by suitability** — smallest compatible partner set; never bulk-load or expand user authority
-14. **Evidence standard** — label observed vs inferred vs assumed; verify before asserting
-15. **Challenge the premise** — recommend a smaller better path when evidence demands it
-16. **Complete means verified** — no hidden mocks, TODOs, or false-done; report unfinished work
+1. **Project truth first** - `references/project-detect.md`
+2. **Right layer, right language** - TS at the boundary; Python for services/workers/AI; Rust for hot paths only
+3. **Design system + named aesthetic before pixels** - `design-system.md`, `design-taste.md`
+4. **Accessibility at source** - WCAG 2.2 AA; `references/design-accessibility.md`
+5. **Server-first UI** - RSC default; greenfield Next.js: Tailwind v4 + shadcn/ui (`stack-rules.md`)
+6. **Data flow is architecture** - `references/api-data-flows.md`
+7. **Security by default** - RLS, `getUser()` on mutations, Zod at boundaries
+8. **Minimal diff** - `references/coding-principles.md`
+9. **Structure before sprawl** - `references/refactoring.md`
+10. **Ship with gates** - `references/enforcement.md`, `scripts/devgod-scan.sh`
+11. **Activation before acquisition** - `references/growth-funnels.md`; campaigns → `campaign-funnel-integration.md`
+12. **No slop in durable human output** - `references/output-quality.md` + unmachined when active
+13. **Compose by suitability** - smallest compatible partner set; never bulk-load or expand user authority
+14. **Evidence standard** - label observed vs inferred vs assumed; verify before asserting
+15. **Challenge the premise** - recommend a smaller better path when evidence demands it
+16. **Complete means verified** - no hidden mocks, TODOs, or false-done; report unfinished work
 
 Full verb catalog, audit template, pipelines, and examples: **[docs/verbs.md](docs/verbs.md)**.
 Optional `/devgod-*` aliases: `commands/*.md` via `scripts/install-commands.sh`.

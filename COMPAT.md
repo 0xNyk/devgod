@@ -7,7 +7,7 @@
 |---|---|---|
 | TypeScript | 5.x strict | App + skill examples |
 | Next.js | **16.x App Router (LTS)** | Greenfield: `cacheComponents: true` and **`partialPrefetching: true`** ([config](https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching), [cacheComponents](https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents)); Turbopack; request boundary `proxy.ts`. Detect and keep Next 15 `middleware.ts` until a deliberate migration. |
-| React | **19.2.x** (pin to `package.json`) | Match the app lockfile; Next.js 16.4+ may bundle newer React—verify before upgrading ([16.4 release](https://nextjs.org/blog/next-16-4)). RSC default. |
+| React | **19.2.x** (pin to `package.json`) | Match the app lockfile; Next.js 16.4+ may bundle newer React, so verify before upgrading ([16.4 release](https://nextjs.org/blog/next-16-4)). RSC default. |
 | Tailwind | v4 | CSS-first `@theme`. With Turbopack, set explicit `@source` globs if HMR misses classes. |
 | Supabase JS | v2 + `@supabase/ssr` | Cookie SSR; `getUser()` on mutations. Official Next 16 template uses `lib/supabase/proxy.ts`. |
 | Zod | v3 or v4 | API boundaries either; don't mix major in one package tree without reason |

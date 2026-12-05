@@ -137,14 +137,48 @@ def replace_in_samples(root: Path, old: str, new: str) -> int:
     return n
 
 
-def rebind(root: Path) -> None:
-    cur, new = current_values(root), canonical_values(root)
-    # 1. Value bindings (versions are quoted so only skill-version fields match;
-    #    hashes are full 64-char digests, unique by construction).
-    replace_in_samples(root, f'"{cur["VER"]}"', f'"{new["VER"]}"')
-    for k in ("BUNDLE", "SKILLMD", "BANK"):
-        replace_in_samples(root, cur[k], new[k])
-    # 2. File-content chain to a fixpoint (job -> capture -> grade/oracle).
+def load_capture_module(root: Path):
+    path = root / "scripts" / "capture-skill-eval.py"
+    spec = importlib.util.spec_from_file_location("devgod_capture_skill_eval_rebind", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def refresh_logical_command_digest(root: Path) -> bool:
+    """Bind capture.execution.logical_command_sha256 to this --root checkout."""
+    cap_path = root / "templates/agentic/skill-eval-capture.sample.json"
+    job_path = root / "templates/agentic/skill-eval-job.sample.json"
+    if not cap_path.is_file() or not job_path.is_file():
+        return False
+    data = load(cap_path)
+    job = load(job_path)
+    execution = data.get("execution")
+    if not isinstance(execution, dict):
+        return False
+    output_rel = next((a.get("path") for a in data.get("artifacts", []) if isinstance(a, dict) and a.get("kind") == "output"), None)
+    if not isinstance(output_rel, str):
+        return False
+    sys.path.insert(0, str(root / "scripts"))
+    from evidence_path import safe_path
+
+    output_path = safe_path(output_rel, root)
+    if output_path is None or not output_path.is_file():
+        return False
+    module = load_capture_module(root)
+    logical = module.command_for(job, root, output_path)
+    want = module.logical_command_sha256(logical, root)
+    have = execution.get("logical_command_sha256")
+    if have == want:
+        return False
+    execution["logical_command_sha256"] = want
+    cap_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return True
+
+
+def resync_content_chain(root: Path) -> None:
     names = {p.name for p in sample_paths(root)}
     for _ in range(len(names) + 2):
         changed = False
@@ -160,6 +194,18 @@ def rebind(root: Path) -> None:
             break
     else:
         sys.exit("rebind: file-content chain did not converge (cyclic {path,sha256}?)")
+
+
+def rebind(root: Path) -> None:
+    cur, new = current_values(root), canonical_values(root)
+    # 1. Value bindings (versions are quoted so only skill-version fields match;
+    #    hashes are full 64-char digests, unique by construction).
+    replace_in_samples(root, f'"{cur["VER"]}"', f'"{new["VER"]}"')
+    for k in ("BUNDLE", "SKILLMD", "BANK"):
+        replace_in_samples(root, cur[k], new[k])
+    resync_content_chain(root)
+    if refresh_logical_command_digest(root):
+        resync_content_chain(root)
 
 
 def verify(root: Path) -> bool:
@@ -196,7 +242,11 @@ def main() -> int:
         return 0
 
     if not reasons:
-        print("skill-eval chain already bound; nothing to do")
+        if refresh_logical_command_digest(root):
+            resync_content_chain(root)
+            print("skill-eval chain: refreshed logical command digest for this root")
+        else:
+            print("skill-eval chain already bound; nothing to do")
         return 0 if verify(root) else 3
     print("rebinding skill-eval chain:")
     for r in reasons:

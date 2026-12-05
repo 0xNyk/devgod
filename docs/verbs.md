@@ -49,7 +49,7 @@ Combine with a task description after the verb or slash command.
 | `devgod growth <task>` | Funnel, activation, retention | growth-funnels |
 | `devgod agent <task>` | Prompt/spec help | ai-agents |
 | `devgod prd <task>` | Requirements into traceable evidence | prd-to-evidence |
-| `devgod loop-optimize <target>` | Optimize an agent prompt/harness/loop | agentic-engineering + prompt-optimization |
+| `devgod loop-optimize <target>` | Diagnose and improve an agent prompt or control loop | agentic-engineering + prompt-optimization |
 | `devgod orchestrate <goal>` | Bounded multi-agent graph + contract (schema v2) | multi-agent-orchestration + agent-model-selection + agentic-engineering |
 | `devgod red-team <target>` | Authorized defensive agent security eval | agent-red-teaming + ai-security |
 | `devgod skill-audit <candidate>` | Quarantine and validate skill admission | skill-supply-chain + ai-security |
@@ -86,7 +86,7 @@ Command aliases: `commands/*.md` → `scripts/install-commands.sh`. Codex: `/pro
 
 ## Module routing (high frequency)
 
-Load **1 router + 2–4 leaf modules** max. Full catalog: **`references/MANIFEST.md`**.
+Load **1 router + 2-4 leaf modules** max. Full catalog: **`references/MANIFEST.md`**.
 
 | Request | Start here |
 |---|---|

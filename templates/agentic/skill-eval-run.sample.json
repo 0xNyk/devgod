@@ -16,7 +16,7 @@
     "max_steps": 24,
     "network_policy": "deny",
     "skill_path": "SKILL.md",
-    "skill_sha256": "a8de95283c36451878a0469b9d92be90337acbe0105f56cb6309e559a2d617d0",
+    "skill_sha256": "04ab199a575cd7732d0bd1000ed3f35d9ae66c5480f89a2c0b1da28a9d06f621",
     "bank_path": "evals/evals.json",
     "bank_sha256": "bcb2288b7b8087cf0b33657e3dfcc19c84ef8cc2a8d48aa96d816fa14c016c94",
     "instructions_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",

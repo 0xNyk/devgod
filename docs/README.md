@@ -21,7 +21,8 @@ Human-readable guides for installing, using, and extending devgod.
 
 | Path | Audience |
 |---|---|
-| [SKILL.md](../SKILL.md) | Agent router - verbs, routing, flows, gates |
+| [SKILL.md](../SKILL.md) | Agent router: hard gates and progressive disclosure |
+| [docs/verbs.md](verbs.md) | Verb catalog, routing tables, and audit template |
 | [references/MANIFEST.md](../references/MANIFEST.md) | Full module index for agents |
 | [references/skill-authoring.md](../references/skill-authoring.md) | Meta: build agent skills |
 | [COMPAT.md](../COMPAT.md) | Stack pins and security pins |
