@@ -1,6 +1,6 @@
 # Cloud GCP: identity, Cloud Run, data, network, cost
 
-**Last verified**: 2026-08-29 · **Review cadence**: 3 months
+**Last verified**: 2026-12-05 · **Review cadence**: 3 months
 
 **Related**: `deploy-ops.md` (release tiers, rollback), `infra-security.md` (tokens, network,
 containers), `backend-security.md` (app-layer secrets split), `python.md` (service packaging),

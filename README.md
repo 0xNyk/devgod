@@ -5,8 +5,8 @@
 Open, standalone product-engineering skill for coding agents, covering [TypeScript](https://www.typescriptlang.org/), [Python](https://www.python.org/), [Rust](https://www.rust-lang.org/), [Next.js](https://nextjs.org/), [Tailwind](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), and [Supabase](https://supabase.com/).
 
 [![validate](https://github.com/0xNyk/devgod/actions/workflows/validate.yml/badge.svg)](https://github.com/0xNyk/devgod/actions/workflows/validate.yml)
+[![release](https://img.shields.io/badge/release-1.91.0-blue.svg)](https://github.com/0xNyk/devgod/releases/tag/v1.91.0)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![status](https://img.shields.io/badge/status-active-brightgreen.svg)](https://github.com/0xNyk/devgod)
 
 Thin `SKILL.md` router. The agent loads only the modules the task needs (design, RLS, billing, ship, deep research, and the rest), plus scanners, CI templates, slash commands, and evals.
 
@@ -198,7 +198,7 @@ CI also runs [unmachined](https://github.com/0xNyk/unmachined)'s `scan_text.py` 
 ## Links
 
 - [SECURITY.md](SECURITY.md) · [SUPPORT.md](SUPPORT.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
-- [Releases](https://github.com/0xNyk/devgod/releases)
+- [Release v1.91.0](https://github.com/0xNyk/devgod/releases/tag/v1.91.0) · [All releases](https://github.com/0xNyk/devgod/releases)
 
 ## License
 

@@ -430,7 +430,19 @@ def command_for(data: dict[str, Any], root: Path, final_path: Path) -> list[str]
     host = data["host"]
     model = data["model"]
     prompt = prompt_for(data, root)
-    workspace = str((root / data["workspace"]).resolve())
+    root = root.resolve()
+    final_path = final_path.resolve()
+    workspace_path = (root / data["workspace"]).resolve()
+    workspace_arg = (
+        relative_posix(workspace_path, root)
+        if is_under(workspace_path, root)
+        else str(workspace_path)
+    )
+    output_arg = (
+        relative_posix(final_path, root)
+        if is_under(final_path, root)
+        else str(final_path)
+    )
     if host == "codex":
         command = [
             "codex",
@@ -451,9 +463,9 @@ def command_for(data: dict[str, Any], root: Path, final_path: Path) -> list[str]
             "--color",
             "never",
             "-C",
-            workspace,
+            workspace_arg,
             "-o",
-            str(final_path),
+            output_arg,
         ]
         if model != "default":
             command.extend(["--model", model])
@@ -495,7 +507,15 @@ def command_for(data: dict[str, Any], root: Path, final_path: Path) -> list[str]
 def logical_command_sha256(command: list[str], root: Path) -> str:
     """Hash policy-relevant argv without binding the receipt to one checkout path."""
     root_text = str(root.resolve())
-    canonical = [part.replace(root_text, "<REPOSITORY_ROOT>") for part in command]
+    root_prefix = root_text + os.sep
+    canonical: list[str] = []
+    for part in command:
+        if part == root_text:
+            canonical.append("<REPOSITORY_ROOT>")
+        elif part.startswith(root_prefix):
+            canonical.append("<REPOSITORY_ROOT>" + part[len(root_text) :])
+        else:
+            canonical.append(part)
     return hashlib.sha256(json.dumps(canonical).encode()).hexdigest()
 
 

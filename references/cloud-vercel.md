@@ -1,6 +1,6 @@
 # Cloud: Vercel runtime, identity, security, limits, cost
 
-**Last verified**: 2026-08-29 · **Review cadence**: 3 months
+**Last verified**: 2026-12-05 · **Review cadence**: 3 months
 
 **Related**: `deploy-ops.md` (deploy ritual, env tiers, rollback, smoke; this module extends its Vercel section),
 `frontend-performance.md` (CWV, images), `backend-security.md` (headers, CSP, secrets split), `observability.md`
@@ -34,8 +34,10 @@ and migrations, CSP construction, Sentry, AWS/GCP side (see Related), Supabase R
 ## Defaults
 
 - Keep Fluid compute on (default for new projects since 2025-04-23). Never disable it.
-- Node.js runtime for every Route Handler and Server Action; pin `engines.node: "24.x"` (Node 20 deprecated 2026-10-01).
-  Python only for thin glue; pin `requires-python`.
+- Node.js runtime for every Route Handler and Server Action; pin `engines.node: "26.x"` on greenfield
+  ([default runtime](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)). Node 20 is disabled for
+  new deployments since 2026-10-01 ([changelog](https://vercel.com/changelog/node-js-20-is-being-deprecated)). Use 24.x
+  only when the app is mid-migration. Python only for thin glue; pin `requires-python`.
 - Function region next to the Supabase region; `maxDuration` and `memory` sized per function (defaults 300 s, 2 GB), never the ceiling.
 - Every credential-shaped Production/Preview env var is **Sensitive**; team policy "Enforce Sensitive Environment Variables" on.
 - Standard Protection with Vercel Authentication on every non-Hobby project; one Protection Bypass secret per automation
@@ -88,8 +90,11 @@ Streaming: AI SDK `streamText`/`toTextStreamResponse`; Edge must begin respondin
 **Node vs Edge**: **Next.js 16.3 removed `runtime = 'edge'` for routes and pages**; they always run on Node.
 `middleware.ts` is renamed `proxy.ts` and runs on Node (the edge path still works but is deprecated). Custom OTel spans
 are unsupported on Edge. Proxy/middleware is routing only, never the authorization boundary.
-**Versions** (as-of 2026-08-29, /docs/functions/runtimes, /changelog): Node 24.x default, 22.x and 20.x selectable, Node
-20 deprecated 2026-10-01; Python 3.12 default, 3.13/3.14; Next.js 16 GA 2025-10-21. **Regions**: default `iad1`;
+**Versions** (as-of 2026-12-05): Node **26.x** default for new projects
+([GA](https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel)); 24.x and 22.x selectable;
+Node 20 blocked on new deploys after 2026-10-01. Python 3.12 default, 3.13/3.14. Greenfield Next.js 16: enable
+`cacheComponents` and `partialPrefetching` together ([Next config](https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching)).
+**Regions**: default `iad1`;
 Enterprise adds `functionFailoverRegions`. Multi-region only for real data locality (EU residency); prices differ (Sao
 Paulo about 1.7x iad1).
 
@@ -283,18 +288,13 @@ Vercel gate (on top of deploy-ops.md smoke):
 
 ## Conflicts with deploy-ops.md
 
-- No contradictions found. Node 24 LTS default is confirmed by Vercel's runtime docs (as-of 2026-08-29); its "Node 20 is
-  end-of-life" phrasing is stronger than Vercel's "deprecated on 2026-10-01". Treat 20.x as unusable for new work either way.
-- `deploy-ops.md` says "Protect preview URLs if sensitive: Vercel authentication or IP allowlist". The IP allowlist (Trusted
-  IPs) is Enterprise only; Pro teams get Vercel Authentication and the paid Password Protection add-on. A nuance, not a contradiction.
-- Its forward-fix rollback guidance is corroborated by Vercel's docs and extended with the auto-assignment side effect.
-  "Enable Speed Insights for CWV" still holds; this module adds that it is per-project priced on Pro and never replaces Sentry.
+No material contradictions. Preview IP allowlists are Enterprise-only; Pro uses Vercel Authentication. Rollback and Speed
+Insights guidance match `deploy-ops.md` with pricing nuance noted there.
 
 ## Sources
 
-Official Vercel docs read 2026-08-29 (vercel.com): /docs/fluid-compute, /docs/functions (limitations, runtimes,
-usage-and-pricing, region, streaming), /docs/incremental-static-regeneration, /docs/cron-jobs, /docs/workflows, /docs/oidc,
-/docs/deployments/environments, /docs/environment-variables, /docs/deployment-protection, /docs/instant-rollback,
-/docs/monorepos, /docs/git, /docs/limits, /docs/domains, /docs/vercel-firewall, /docs/bot-management, /docs/headers,
-/docs/drains, /docs/tracing/instrumentation, /docs/speed-insights, /docs/plans, /docs/spend-management, /docs/pricing,
-/pricing, /changelog; nextjs.org/blog/next-16. Research corpus: `research/cloud/results/vercel-*.json` (four items), load on demand only.
+Official docs read **2026-12-05**: [Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions),
+[Node 26 GA](https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel),
+[Node 20 deprecation](https://vercel.com/changelog/node-js-20-is-being-deprecated), [fluid compute](https://vercel.com/docs/fluid-compute),
+[partialPrefetching](https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching). Raw research JSON:
+`research/cloud/results/vercel-*.json` (on demand).

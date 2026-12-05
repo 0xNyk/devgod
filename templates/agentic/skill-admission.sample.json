@@ -12,10 +12,10 @@
       "release_label": "v1.0.0",
       "fetched_at": "2026-07-15T12:00:00Z"
     },
-    "tree_sha256": "1efc3c561f91b9f21025c0d45e7d44e253a6003926b3c9b54fa68a87675f686f"
+    "tree_sha256": "6969e297d226ffea8028d032a7351ab7d1321de1dbe008f142c52cb76737fe07"
   },
   "files": [
-    {"path": "SKILL.md", "sha256": "1d016a03e800f698df0f659b1e7aa35320e80f115f65dbae1bc6372fb1d52fc6", "mode": "regular", "purpose": "Skill routing and operating instructions", "reviewed": true},
+    {"path": "SKILL.template.md", "sha256": "3be4780d1c3c43acbddc29caa8ee08bf41dc01958864e793e66b30f13d1e3c1c", "mode": "regular", "purpose": "Skill routing template (materialize as SKILL.md only inside quarantine)", "reviewed": true},
     {"path": "scripts/check.py", "sha256": "f6c06a62fc051c1963d097af3d13f22a5acf16db41d292911825639900cb9355", "mode": "executable", "purpose": "Print headings from one local Markdown file", "reviewed": true}
   ],
   "dependencies": [],

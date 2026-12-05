@@ -114,8 +114,9 @@ def validate(data: Any, repo: Path) -> tuple[list[str], list[str]]:
             files, links = candidate_tree(root)
     if links:
         errors.append(f'candidate tree contains symlinks: {links}')
-    if 'SKILL.md' not in files:
-        errors.append('candidate tree must contain SKILL.md')
+    skill_manifests = ('SKILL.md', 'SKILL.template.md', 'SKILL.md.example', 'SKILL.md.fixture')
+    if not any(name in files for name in skill_manifests):
+        errors.append('candidate tree must contain SKILL.md or a host-safe template name (SKILL.template.md, SKILL.md.example, SKILL.md.fixture)')
     claimed_tree = candidate.get('tree_sha256')
     if not isinstance(claimed_tree, str) or not HEX64.fullmatch(claimed_tree):
         errors.append('candidate.tree_sha256 must be lowercase SHA-256')
