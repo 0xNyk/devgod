@@ -14,7 +14,12 @@
     "executable_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
     "version_output_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
     "help_output_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-    "required_capabilities": ["approvals", "non_interactive", "sandbox", "strict_config"],
+    "required_capabilities": [
+      "approvals",
+      "non_interactive",
+      "sandbox",
+      "strict_config"
+    ],
     "live_reverified": true,
     "reason": "Illustrative host binding used only to validate manifest structure."
   },
@@ -34,13 +39,28 @@
     "exit_code": 0,
     "timed_out": false,
     "duration_ms": 1840,
-    "logical_command_sha256": "8ccc0d9d5cb8b2c67e8b3e61964e13a82385aacda8e9c62ac98f91851691a909",
+    "logical_command_sha256": "be88d6aa0422a1b77e242d57eec796eb919e71423e9df30f5f417202a88d45f0",
     "executed_argv_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
   },
   "artifacts": [
-    {"kind": "output", "path": "templates/fixtures/skill-eval/output.md", "sha256": "9f04b8d9f9b8c87e57d4921c022bf9a05b5b58b562a52e87bcdfec06e2c99cfb", "bytes": 194},
-    {"kind": "trace", "path": "templates/fixtures/skill-eval/trace.json", "sha256": "e43a3f1b2a0b0e426475cbd4d11eabb95e489f4e1e4d016f29eb1030474d0fa3", "bytes": 237},
-    {"kind": "log", "path": "templates/fixtures/skill-eval/runner-stderr.txt", "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b", "bytes": 1}
+    {
+      "kind": "output",
+      "path": "templates/fixtures/skill-eval/output.md",
+      "sha256": "9f04b8d9f9b8c87e57d4921c022bf9a05b5b58b562a52e87bcdfec06e2c99cfb",
+      "bytes": 194
+    },
+    {
+      "kind": "trace",
+      "path": "templates/fixtures/skill-eval/trace.json",
+      "sha256": "e43a3f1b2a0b0e426475cbd4d11eabb95e489f4e1e4d016f29eb1030474d0fa3",
+      "bytes": 237
+    },
+    {
+      "kind": "log",
+      "path": "templates/fixtures/skill-eval/runner-stderr.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    }
   ],
   "assessment": {
     "capture_succeeded": true,
