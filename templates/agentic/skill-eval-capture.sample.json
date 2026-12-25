@@ -4,7 +4,7 @@
   "run_id": "devgod-routing-smoke-001",
   "job": {
     "path": "templates/agentic/skill-eval-job.sample.json",
-    "sha256": "0ddeda3d6bb76785161e877ef89aa284abdece4815406bc0affa22197abefbf1"
+    "sha256": "6ff0196aae8bd5557842abd5f7931f5c6ba7f12cd6f333e959be913f47b8ff86"
   },
   "host": "codex",
   "model": "default",
@@ -24,7 +24,7 @@
     "reason": "Illustrative host binding used only to validate manifest structure."
   },
   "skill_binding": {
-    "sha256": "d063792771851b217b541f98877e59246a097381f234e3772b5b303d9bb96497",
+    "sha256": "fdd359c32061d50dc90b89f1c70ae579992a5986c50c15e6842f46ce430caf08",
     "version": "1.91.0",
     "expectations_excluded": true,
     "runtime_supplied": true,

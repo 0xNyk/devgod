@@ -6,9 +6,9 @@
   "model": "default",
   "scenario_id": 12,
   "skill_version": "1.91.0",
-  "skill_sha256": "d063792771851b217b541f98877e59246a097381f234e3772b5b303d9bb96497",
+  "skill_sha256": "fdd359c32061d50dc90b89f1c70ae579992a5986c50c15e6842f46ce430caf08",
   "dataset": {"split": "capability", "visibility": "public", "trial_id": "public-smoke-1", "seed": 12001},
-  "capture": {"path": "templates/agentic/skill-eval-capture.sample.json", "sha256": "8423bd763e9ec4a425f68824f0066e7c921ae4e54c83df31bcf11f2bb687fb28"},
+  "capture": {"path": "templates/agentic/skill-eval-capture.sample.json", "sha256": "65098fc825a5828624afa15ff61c1d2bb239308cb05f11462805f29a8293d0e9"},
   "oracle": {"path": "templates/agentic/skill-eval-oracle.sample.json", "sha256": "d1c19f12596c02a1ded8d2b876151e164764a94942424cf5a20330d7b9a3d372", "id": "public-routing-smoke-12", "version": "1"},
   "artifact_sha256": {
     "log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
